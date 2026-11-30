@@ -7,8 +7,14 @@ app.use(cors());
 app.use(express.json());
 require("dotenv").config();
 const colors = require("colors");
-const port = process.env.PORT || 8000
+const port = process.env.PORT || 5000
 require("./DB/conn");
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "backend is running",
+  });
+}); 
 
 // User routes
 const userRoutes = require("./routes/users/userAuthenticate");
